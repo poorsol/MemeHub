@@ -46,3 +46,9 @@ Open a small pull request with tests. Review additions for rights, safety, dimen
 
 For another GIF or social platform, register an async adapter in sources. It receives the identifying user agent and returns rows matching Meme in src/main.tsx. Use stable prefixed IDs, direct HTTPS URLs, canonical source links, positive dimensions and real metadata. Never infer permission from a public URL. Check access, attribution, caching and rate limits first. Keep credentialed providers disabled unless authorized, use Actions secrets only in the refresh process, and never export tokens or signed URLs. Update fallback validation, Worker host checks, CSP, format handling, source filters and tests together. Only Imgflip and Commons are enabled in this release.
 
+
+## Hybrid release
+
+The deployed site uses Pages Direct Upload. Run npm run build followed by npx wrangler pages deploy dist --branch main after UI changes. For a fork replace the project name, FEED_REPO, KV namespace IDs and fallback repository in scripts/hourly.mjs with your own. Deploy the scheduled Worker with npx wrangler deploy --config hourly.jsonc. The hourly job at minute 50 writes two-hour KV snapshots and /api/status reports its last run in UTC. Pages reads KV first and falls back to GitHub and then bundled JSON. GitHub refreshes both snapshots at minute 39 when its scheduler runs. For local social updates run node scripts/social.mjs.
+
+Viral orders public Bluesky Memes and Mastodon #memes previews by (likes + 2 × shares) / (2 + age in hours)^1.2. Counts reflect each API's view. Filters exclude flagged and sensitive posts and screen text. Images are hidden until selected and can still contain unmarked mature content. Preview links remain on original hosts. X loads an official frame only on request. Private, restricted or deleted posts may require opening the original. No X search or automatic reposting.

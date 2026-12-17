@@ -1,1 +1,3 @@
-{"version":1,"include":["/api/feed"],"exclude":[]}
+{"version":1,"include":["/api/feed","/api/social","/api/status"],"exclude":[]}
+
+

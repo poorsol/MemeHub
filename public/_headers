@@ -1,6 +1,7 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: default-src 'self'; img-src 'self' https://i.imgflip.com https://upload.wikimedia.org; media-src https://i.imgflip.com; connect-src 'self' https://i.imgflip.com https://upload.wikimedia.org; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'
+  Content-Security-Policy: default-src 'self'; frame-src https://platform.twitter.com https://platform.x.com; img-src 'self' https://cdn.bsky.app https://files.mastodon.social https://i.imgflip.com https://upload.wikimedia.org; media-src https://i.imgflip.com; connect-src 'self' https://i.imgflip.com https://upload.wikimedia.org; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'
 /feed.json
   Cache-Control: public, max-age=300
+

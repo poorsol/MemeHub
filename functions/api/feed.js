@@ -5,6 +5,10 @@ export async function onRequestGet({ request, env }) {
     "Content-Type": "application/json",
     "Cache-Control": "public,max-age=300,stale-while-revalidate=3600",
   };
+  try {
+    const cached = await env.CACHE?.get("feed", { cacheTtl: 300 });
+    if (cached) return new Response(cached, { headers });
+  } catch {}
   if (/^[\w.-]+\/[\w.-]+$/.test(repo || "")) {
     try {
       const remote = await fetch(

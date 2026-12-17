@@ -448,3 +448,7 @@ footer {
   line-height: 1.15;
   pointer-events: none;
 }
+.social{margin-top:20px}
+.social .chips{margin-bottom:12px}
+.social:has(button:first-child[aria-pressed=false]) ~ *{display:none}
+body:has(.social .chips button:first-child[aria-pressed=false]) header .saved,body:has(.social .chips button:first-child[aria-pressed=false]) header .primary{display:none}

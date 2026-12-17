@@ -23,7 +23,7 @@ test("browse, save, search, random, scroll and mobile", async ({ page: p }) => {
   await click("Latest");
   await expect(cards.first()).toContainText("Wikimedia");
   await click("Trending");
-  for (const b of await p.locator(".chips button").all()) {
+  for (const b of await p.locator("main > .chips button").all()) {
     await b.click();
     await expect(cards.first()).toBeVisible();
   }
@@ -79,3 +79,4 @@ test("retry after cache outage", async ({ page: p }) => {
   await p.getByText(/Retry/).click();
   await expect(p.locator("article").first()).toBeVisible();
 });
+

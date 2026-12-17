@@ -20,15 +20,19 @@ jobs:
       - id: sync
         continue-on-error: true
         run: node scripts/refresh.mjs
+      - id: social
+        continue-on-error: true
+        run: node scripts/social.mjs
       - run: npm test
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add public/feed.json
+          git add public/feed.json public/social.json
           if ! git diff --cached --quiet; then
             git commit -m '[CF-Pages-Skip] Refresh media cache'
             git push origin HEAD:main
           fi
-      - if: steps.sync.outcome == 'failure'
+      - if: steps.sync.outcome == 'failure' || steps.social.outcome == 'failure'
         run: exit 1
+
 

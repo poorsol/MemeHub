@@ -2,5 +2,6 @@
   "name": "memehub-poorsol",
   "pages_build_output_dir": "./dist",
   "compatibility_date": "2026-06-01",
-  "vars": { "FEED_REPO": "poorsol/MemeHub" }
+  "kv_namespaces":[{"binding":"CACHE","id":"9c83a38fa8db47a09d0e3354e4225b49"}],"vars": { "FEED_REPO": "poorsol/MemeHub" }
 }
+

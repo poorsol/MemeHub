@@ -1,3 +1,4 @@
+import Social from "./Social";
 import { useEffect, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -411,6 +412,7 @@ function App() {
         </div>
       </header>
       <main className="wrap">
+        <Social query={query} />
         <div className="bar">
           {only ? (
             <button onClick={() => setOnly(false)}>
