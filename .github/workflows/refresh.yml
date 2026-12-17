@@ -1,7 +1,7 @@
 name: Refresh media
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '39 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -31,3 +31,4 @@ jobs:
           fi
       - if: steps.sync.outcome == 'failure'
         run: exit 1
+
